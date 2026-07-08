@@ -1,0 +1,66 @@
+schema: '2.0'
+stages:
+  data_collection:
+    cmd: python src/data/data_collection.py
+    deps:
+    - path: src/data/data_collection.py
+      hash: md5
+      md5: 84564cde6d29751354714447626c6928
+      size: 2015
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: c0c2d65c14a603e91e029fda3c344a5c.dir
+      size: 522262
+      nfiles: 2
+  pre_processing:
+    cmd: python src/data/data_prep.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: c0c2d65c14a603e91e029fda3c344a5c.dir
+      size: 522262
+      nfiles: 2
+    - path: src/data/data_prep.py
+      hash: md5
+      md5: b506e63861624363e052a32dacb6cfbb
+      size: 1891
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 09d7d1468d5c1e6739769af7e3154438.dir
+      size: 546137
+      nfiles: 2
+  model_building:
+    cmd: python src/model/model_building.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 09d7d1468d5c1e6739769af7e3154438.dir
+      size: 546137
+      nfiles: 2
+    - path: src/model/model_building.py
+      hash: md5
+      md5: 5dc74c2889eb4bc8a8ba6ceac0679190
+      size: 2355
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 820b829e74f9452243726a09fc80344b
+      size: 7349107
+  model_eval:
+    cmd: python src/model/model_eval.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: 820b829e74f9452243726a09fc80344b
+      size: 7349107
+    - path: src/model/model_eval.py
+      hash: md5
+      md5: ab1bfedcd017c3bd67586df3ce5118bc
+      size: 2829
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: bee6d1c1b22a767632345579b719d0e6
+      size: 146
